@@ -10,29 +10,30 @@ import java.util.List;
 
 @Service
 public class UsuarioService {
-    private final  UsuarioRepository usuarioRepository;
-    private ApiException apiException;
+    private final UsuarioRepository usuarioRepository;
 
-    private Usuario usuario;
+
 
     public UsuarioService(UsuarioRepository usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
     }
-    public Usuario getUserById(int id){
-        int validate= validateIdUser(id);
+
+    public Usuario getUserById(int id) {
+        int validate = validateIdUser(id);
         return usuarioRepository.findById(validate)
-                .orElseThrow(() -> new ApiException(Errors.ERROR_USER_ID_NOT_FOUND));}
+                .orElseThrow(() -> new ApiException(Errors.ERROR_USER_ID_NOT_FOUND));
+    }
 
 
     private int validateIdUser(int id) {
-        if (id<= 0 ){
-            throw  new ApiException(Errors.ERRORS_ID_NOT_VALID);
+        if (id <= 0) {
+            throw new ApiException(Errors.ERRORS_ID_NOT_VALID);
 
         }
-        return id ;
+        return id;
     }
 
-    public Usuario createUser(Usuario usuario){
+    public Usuario createUser(Usuario usuario) {
         validateUser(usuario);
         usuario.setIdUsuario(0);
 
@@ -41,19 +42,19 @@ public class UsuarioService {
     }
 
     private void validateUser(Usuario usuario) {
-        if (usuario==null ){
+        if (usuario == null) {
             throw new ApiException(Errors.ERRORS_USER_DOESNT_EXIST);
         }
-        if (usuario.getAltura()<=0 || usuario.getPeso()<=0){
+        if (usuario.getAltura() <= 0 || usuario.getPeso() <= 0) {
             throw new ApiException(Errors.USER_HEIGHT_OR_WEIGHT_INVALID);
         }
     }
 
-    public List<Usuario> listAllUser(){
+    public List<Usuario> listAllUser() {
         return usuarioRepository.findAll();
     }
 
-    public Usuario updateUser(int id, Usuario usuario){
+    public Usuario updateUser(int id, Usuario usuario) {
         validateUser(usuario);
         Usuario user = getUserById(id);
         user.setAltura(usuario.getAltura());
@@ -61,6 +62,17 @@ public class UsuarioService {
         return usuarioRepository.save(user);
     }
 
+    public List<Usuario> findByWeightGreater(Double peso) {
+        if (peso <= 0) {
+            throw new ApiException(Errors.USER_HEIGHT_OR_WEIGHT_INVALID);
+        }
+        return usuarioRepository.buscarPorPeso(peso);
+    }
 
-
+    public void deleteUser(int id) {
+    getUserById(id);
+    usuarioRepository.deleteById(id);
+    }
 }
+
+

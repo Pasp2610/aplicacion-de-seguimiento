@@ -38,6 +38,15 @@ public class UsuarioController {
         return usuarioService.updateUser(id,usuario);
 
     }
+    @GetMapping("/peso-mayor")
+    public  List<Usuario>obtenerPesoMayor(@RequestParam double peso){
+        return usuarioService.findByWeightGreater(peso);
+    }
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public  void eliminarUsuarioPorId(@PathVariable int id){
+        usuarioService.deleteUser(id);
+    }
 
 
 
