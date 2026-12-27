@@ -30,6 +30,22 @@ public class UsuarioService {
         return id ;
     }
 
+    public Usuario createUser(Usuario usuario){
+        validateUser(usuario);
+        usuario.setIdUsuario(0);
+
+
+        return usuarioRepository.save(usuario);
+    }
+
+    private void validateUser(Usuario usuario) {
+        if (usuario==null ){
+            throw new ApiException(Errors.ERRORS_USER_DOESNT_EXIST);
+        }
+        if (usuario.getAltura()<=0 || usuario.getPeso()<=0){
+            throw new ApiException(Errors.USER_HEIGHT_OR_WEIGHT_INVALID);
+        }
+    }
 
 
 }

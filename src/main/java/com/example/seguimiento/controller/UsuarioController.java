@@ -1,10 +1,8 @@
 package com.example.seguimiento.controller;
 import com.example.seguimiento.model.Usuario;
 import com.example.seguimiento.service.UsuarioService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/usuarios")
@@ -20,6 +18,13 @@ public class UsuarioController {
     @GetMapping ("/{id}")
     public Usuario obtenerUsuario(@PathVariable int id){
         return usuarioService.getUserById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Usuario crearUsuario(@RequestBody Usuario usuario){
+        return usuarioService.createUser(usuario);
+
     }
 
 

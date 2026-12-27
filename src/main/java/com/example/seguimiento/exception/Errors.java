@@ -1,10 +1,12 @@
 package com.example.seguimiento.exception;
-
 import org.springframework.http.HttpStatus;
 
 public enum Errors {
     ERROR_USER_ID_NOT_FOUND("USER_NOT_FOUND","001", HttpStatus.NOT_FOUND),
-    ERRORS_ID_NOT_VALID("ID_INVALID","002",HttpStatus.BAD_REQUEST);
+    ERRORS_ID_NOT_VALID("ID_INVALID","002",HttpStatus.BAD_REQUEST),
+    ERRORS_USER_DOESNT_EXIST("USER_NOT_EXIST","003", HttpStatus.BAD_REQUEST),
+    USER_HEIGHT_OR_WEIGHT_INVALID("USER_HEIGHT_OR_WEIGHT_INVALID","004",HttpStatus.BAD_REQUEST);
+
 
     private final String error;
     private final String code;
