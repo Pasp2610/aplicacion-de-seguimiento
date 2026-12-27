@@ -1,0 +1,30 @@
+package com.example.seguimiento.exception;
+
+import org.springframework.http.HttpStatus;
+
+public enum Errors {
+    ERROR_USER_ID_NOT_FOUND("USER_NOT_FOUND","001", HttpStatus.NOT_FOUND),
+    ERRORS_ID_NOT_VALID("ID_INVALID","002",HttpStatus.BAD_REQUEST);
+
+    private final String error;
+    private final String code;
+    private  final HttpStatus httpStatus;
+
+    Errors(String error, String code, HttpStatus httpStatus) {
+        this.error= error;
+        this.code= code;
+        this.httpStatus = httpStatus;
+    }
+
+    public String getError() {
+        return error;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public HttpStatus getHttpStatus() {
+        return httpStatus;
+    }
+}
