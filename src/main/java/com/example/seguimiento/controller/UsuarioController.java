@@ -4,6 +4,8 @@ import com.example.seguimiento.service.UsuarioService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/usuarios")
 public class UsuarioController {
@@ -24,6 +26,11 @@ public class UsuarioController {
     @ResponseStatus(HttpStatus.CREATED)
     public Usuario crearUsuario(@RequestBody Usuario usuario){
         return usuarioService.createUser(usuario);
+
+    }
+    @GetMapping
+    public List<Usuario>obtenerTodosLosUsuarios(){
+        return usuarioService.listAllUser();
 
     }
 

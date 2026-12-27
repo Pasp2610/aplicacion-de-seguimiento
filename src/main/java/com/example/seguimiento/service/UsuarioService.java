@@ -5,6 +5,8 @@ import com.example.seguimiento.exception.Errors;
 import com.example.seguimiento.model.Usuario;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 
 @Service
 public class UsuarioService {
@@ -46,6 +48,11 @@ public class UsuarioService {
             throw new ApiException(Errors.USER_HEIGHT_OR_WEIGHT_INVALID);
         }
     }
+
+    public List<Usuario> listAllUser(){
+        return usuarioRepository.findAll();
+    }
+
 
 
 }
