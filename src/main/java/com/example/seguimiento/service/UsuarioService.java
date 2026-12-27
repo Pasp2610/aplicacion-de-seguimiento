@@ -53,6 +53,14 @@ public class UsuarioService {
         return usuarioRepository.findAll();
     }
 
+    public Usuario updateUser(int id, Usuario usuario){
+        validateUser(usuario);
+        Usuario user = getUserById(id);
+        user.setAltura(usuario.getAltura());
+        user.setPeso(usuario.getPeso());
+        return usuarioRepository.save(user);
+    }
+
 
 
 }

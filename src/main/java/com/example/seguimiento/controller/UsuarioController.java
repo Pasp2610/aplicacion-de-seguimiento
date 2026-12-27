@@ -33,6 +33,11 @@ public class UsuarioController {
         return usuarioService.listAllUser();
 
     }
+    @PutMapping ("/{id}")
+    public Usuario actualizarUsuario(@RequestBody Usuario usuario ,@PathVariable int id ){
+        return usuarioService.updateUser(id,usuario);
+
+    }
 
 
 
