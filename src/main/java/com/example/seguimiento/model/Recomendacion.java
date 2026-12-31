@@ -15,5 +15,8 @@ public class Recomendacion {
     private int idRecomendacion ;
     private List<Alimentacion> alimentacion;
     private List<Ejercicio> ejercicio;
+    private Objetivo objetivo;
+    private String nombre;
+
 
 }

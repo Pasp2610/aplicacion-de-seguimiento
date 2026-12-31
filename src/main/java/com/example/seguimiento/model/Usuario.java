@@ -19,4 +19,6 @@ public class Usuario {
     private double altura;
     private double peso;
 
+    private Objetivo objetivo;
+
 }

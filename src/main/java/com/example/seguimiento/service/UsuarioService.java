@@ -48,6 +48,9 @@ public class UsuarioService {
         if (usuario.getAltura() <= 0 || usuario.getPeso() <= 0) {
             throw new ApiException(Errors.USER_HEIGHT_OR_WEIGHT_INVALID);
         }
+        if (usuario.getObjetivo()== null){
+            throw  new ApiException(Errors.ERRORS_PARAMETER_NOT_VALID);
+        }
     }
 
     public List<Usuario> listAllUser() {
@@ -59,6 +62,7 @@ public class UsuarioService {
         Usuario user = getUserById(id);
         user.setAltura(usuario.getAltura());
         user.setPeso(usuario.getPeso());
+        user.setObjetivo(usuario.getObjetivo());
         return usuarioRepository.save(user);
     }
 
