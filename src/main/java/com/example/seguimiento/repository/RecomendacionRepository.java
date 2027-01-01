@@ -18,4 +18,7 @@ public interface RecomendacionRepository extends Repository<Recomendacion, Integ
 
     @Query("SELECT * FROM recomendacion WHERE objetivo = :objetivo")
     List<Recomendacion> findByObjetivo(Objetivo objetivo);
+
+    Recomendacion save( Recomendacion recomendacion);
+
 }

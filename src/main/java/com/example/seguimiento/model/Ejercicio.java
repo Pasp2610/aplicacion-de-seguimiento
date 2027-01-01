@@ -10,7 +10,6 @@ import org.springframework.data.annotation.Id;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class Ejercicio {
     @Id
     private int idEjercicio;

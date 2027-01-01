@@ -79,6 +79,7 @@ public class UsuarioService {
     getUserById(id);
     usuarioRepository.deleteById(id);
     }
+
 }
 
 
