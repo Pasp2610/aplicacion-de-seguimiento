@@ -1,4 +1,4 @@
-package com.example.seguimiento.service;
+package com.example.seguimiento.repository;
 
 import com.example.seguimiento.model.Usuario;
 import org.springframework.data.jdbc.repository.query.Query;

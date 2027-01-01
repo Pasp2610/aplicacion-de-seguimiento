@@ -6,6 +6,7 @@ import lombok.Setter;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Transient;
 
+import java.util.Date;
 import java.util.List;
 
 @Getter
@@ -18,7 +19,7 @@ public class Usuario {
     private List<Recomendacion>recomendacion;
     private double altura;
     private double peso;
-
+    private Date fechaInicio;
     private Objetivo objetivo;
 
 }

@@ -13,8 +13,7 @@ import org.springframework.data.annotation.Id;
 @AllArgsConstructor
 public class Alimentacion  {
     @Id
-
-    private int id_alimento;
+    private int idAlimentacion ;
     private String nombreAlimento;
     private  double calorias ;
 

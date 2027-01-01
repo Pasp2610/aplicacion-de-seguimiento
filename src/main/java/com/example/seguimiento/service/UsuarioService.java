@@ -3,6 +3,7 @@ package com.example.seguimiento.service;
 import com.example.seguimiento.exception.ApiException;
 import com.example.seguimiento.exception.Errors;
 import com.example.seguimiento.model.Usuario;
+import com.example.seguimiento.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -63,6 +64,7 @@ public class UsuarioService {
         user.setAltura(usuario.getAltura());
         user.setPeso(usuario.getPeso());
         user.setObjetivo(usuario.getObjetivo());
+        user.setFechaInicio(usuario.getFechaInicio());
         return usuarioRepository.save(user);
     }
 
